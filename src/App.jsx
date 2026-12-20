@@ -1,47 +1,121 @@
-import React from "react";
-import "./App.css";
-import Home from "./components/Home"
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import Contact from "./components/Contact";
-import Review from "./components/Review";
-import Skills from "./components/Skills"
-import About from "./components/About"
-import Projects from "./components/Projects";
-function App() {
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Header from './components/Header';
+import Home from './components/Home';
+import About from './components/About';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Credentials from './components/Credentials';
+import Experience from './components/Experience';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import { usePrefersReducedMotion } from './utils/webgl';
+import './App.css';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const SECTION_IDS = [
+  'home',
+  'about',
+  'skills',
+  'projects',
+  'credentials',
+  'experience',
+  'contact',
+];
+
+export default function App() {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [activeSection, setActiveSection] = useState('home');
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-32% 0px -48% 0px',
+        threshold: 0.02,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !mainRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      const blocks = gsap.utils.toArray('.gsap-reveal');
+      blocks.forEach((block) => {
+        gsap.from(block, {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          immediateRender: false,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: block,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
+
   return (
-    <div className="App">
-      <Header />
+    <div className="editorial-app">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      {/* Sections */}
-      <section id="home" style={{ height: "100vh", background: "#111", color: "white" }}>
-        <Home />
-      </section>
+      <Header activeSection={activeSection} />
 
-      <section id="about" style={{ background: "#222", color: "white" }}>
-         <About />
-      </section>
+      <main id="main-content" ref={mainRef}>
+        <section id="home" aria-label="Hero">
+          <Home />
+        </section>
 
-      <section id="projects" style={{ background: "#333", color: "white" }}>
-        <Projects />
-      </section>
+        <section id="about" className="gsap-reveal" aria-label="About and Developer ID Card">
+          <About />
+        </section>
 
-      <section id="skills" style={{ background: "#444", color: "white" }}>
-       <Skills/>
-      </section>
+        <section id="skills" className="gsap-reveal" aria-label="Periodic Table of Skills">
+          <Skills />
+        </section>
 
-      <section id="review" style={{  background: "#555", color: "white" }}>
-        <Review/>
-      </section>
+        <section id="projects" className="gsap-reveal" aria-label="Projects">
+          <Projects />
+        </section>
 
-      <section id="contact" style={{  background: "#666", color: "white" }}>
-         <Contact/>
-      </section>
-     
-      <Footer/>
+        <section id="credentials" className="gsap-reveal" aria-label="Certifications and Achievements">
+          <Credentials />
+        </section>
+
+        <section id="experience" className="gsap-reveal" aria-label="Experience and Education">
+          <Experience />
+        </section>
+
+        <section id="contact" className="gsap-reveal" aria-label="Contact">
+          <Contact />
+        </section>
+      </main>
+
+      <Footer />
     </div>
-    
   );
 }
-
-export default App;

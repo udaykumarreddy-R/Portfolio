@@ -1,156 +1,152 @@
-import React, { useState } from "react";
-import "./About.css";
-import profileImage from "../Assets/23.png"; // Replace with your image path
-import pythonCert from"../Assets/1.jpg";
-import fullstackCert from "../Assets/2.jpg";
-import javascript from "../Assets/3.jpg";
-import reactjs from "../Assets/4.jpg"
+import React, { useState } from 'react';
+import {
+  HiOutlineArrowDownTray,
+  HiOutlineArrowPath,
+  HiOutlineArrowUpRight,
+} from 'react-icons/hi2';
+import { ABOUT_STORY, PROFILE } from '../data/portfolioData';
+import './About.css';
 
-const About = () => {
-  const [activeTab, setActiveTab] = useState("about");
-
-const certificates = [
-    { title: "Python Developer Certificate", image: pythonCert },
-    { title: "Full Stack Development Certificate", image: fullstackCert },
-    { title: "Java Script Certificate", image: javascript },
-    { title: "React JS Certificate", image: reactjs },
-  ];
-
+export default function About() {
+  const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="about-container">
-      {/* Tabs */}
-      <div className="tabs">
-        <button
-          className={activeTab === "about" ? "active" : ""}
-          onClick={() => setActiveTab("about")}
-        >
-          About
-        </button>
-        <button
-          className={activeTab === "education" ? "active" : ""}
-          onClick={() => setActiveTab("education")}
-        >
-          Education
-        </button>
-        <button
-          className={activeTab === "certificates" ? "active" : ""}
-          onClick={() => setActiveTab("certificates")}
-        >
-          Certificates
-        </button>
+    <div className="section-shell ed-about-shell">
+      <div className="ed-about-three-col">
+        {/* Left Column: About Narrative & CTAs */}
+        <div className="ed-about-copy">
+          <span className="section-eyebrow">01 — About</span>
+          <h2 className="section-heading">
+            Hi, I&apos;m <em>Uday.</em>
+          </h2>
+          <p className="ed-about-lead">{ABOUT_STORY.intro}</p>
+          <p className="ed-about-body">{ABOUT_STORY.narrative}</p>
+
+          <div className="ed-about-cta">
+            <a
+              href={PROFILE.resumeUrl}
+              download={PROFILE.resumeDownloadName}
+              className="btn-dark-pill"
+            >
+              <HiOutlineArrowDownTray aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-light-pill"
+            >
+              <span>LinkedIn</span>
+              <HiOutlineArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {/* Center Column: Hanging Lanyard & 3D Flipping Developer ID Card */}
+        <div className="id-card-column">
+          <div className="id-lanyard-assembly" aria-hidden="true">
+            <div className="id-lanyard-strap">
+              <span className="lanyard-brand">UDAY · DEV</span>
+            </div>
+            <div className="id-lanyard-clasp" />
+            <div className="id-lanyard-ring" />
+          </div>
+
+          <button
+            type="button"
+            className={`id-card-scene ${flipped ? 'is-flipped' : ''}`}
+            onClick={() => setFlipped((prev) => !prev)}
+            aria-pressed={flipped}
+            aria-label={flipped ? 'Flip ID card to front' : 'Flip ID card to back'}
+          >
+            <div className="id-card-inner">
+              {/* Front Face */}
+              <div className="id-card-face id-card-front">
+                <div className="id-card-top">
+                  <span className="id-org">ATLAS TECH SOLUTIONS</span>
+                  <span className="id-serial">ID // UKR-01</span>
+                </div>
+
+                <div className="id-photo-box">
+                  <img src={PROFILE.portrait} alt={PROFILE.fullName} />
+                </div>
+
+                <div className="id-front-info">
+                  <h3>{PROFILE.fullName}</h3>
+                  <p className="id-role">Software Engineer</p>
+                  <span className="id-loc">{PROFILE.location}</span>
+                </div>
+
+                <div className="id-front-footer">
+                  <div className="id-barcode" aria-hidden="true">
+                    <span />
+                    <span className="w2" />
+                    <span />
+                    <span className="w3" />
+                    <span />
+                    <span className="w2" />
+                    <span />
+                    <span />
+                  </div>
+                  <span className="id-flip-hint">
+                    <HiOutlineArrowPath aria-hidden="true" />
+                    <span>Tap to flip</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Back Face */}
+              <div className="id-card-face id-card-back">
+                <div className="id-card-top">
+                  <span className="id-org">VERIFIED CREDENTIALS</span>
+                  <span className="id-serial">SDLC · FULL STACK</span>
+                </div>
+
+                <div className="id-back-specs">
+                  <div className="id-spec-row">
+                    <span>CORE STACK</span>
+                    <strong>Python · Django · Flask · React · MySQL</strong>
+                  </div>
+                  <div className="id-spec-row">
+                    <span>CERTIFICATION</span>
+                    <strong>Channex Channel Manager (Stage 1–5)</strong>
+                  </div>
+                  <div className="id-spec-row">
+                    <span>EDUCATION</span>
+                    <strong>B.Tech CSE · CGPA 7.92 / 10</strong>
+                  </div>
+                  <div className="id-spec-row">
+                    <span>DIRECT EMAIL</span>
+                    <strong>{PROFILE.email}</strong>
+                  </div>
+                </div>
+
+                <div className="id-front-footer">
+                  <span className="id-serial">ISSUED 2025 · HYD</span>
+                  <span className="id-flip-hint is-dark">
+                    <HiOutlineArrowPath aria-hidden="true" />
+                    <span>Front</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        {/* Right Column: Engineering Capability Cards */}
+        <div className="ed-pillars-stack">
+          {ABOUT_STORY.pillars.map((pillar, idx) => (
+            <div key={pillar.id} className="ed-pillar-item">
+              <div className="ed-pillar-head">
+                <span className="ed-pillar-num">0{idx + 1}</span>
+                <h3>{pillar.title}</h3>
+              </div>
+              <p>{pillar.summary}</p>
+            </div>
+          ))}
+        </div>
       </div>
-
-      {/* About Me */}
-      {activeTab === "about" && (
-        <div className="about-me-section">
-          <div className="about-image">
-            <img src={profileImage} alt="Profile" />
-          </div>
-          <div className="about-text">
-            <h2>ABOUT ME</h2>
-            <p>
-              I’m a Full Stack Developer who loves turning ideas into fully functional digital products. With Python powering my backend and modern frontend tools like React.js, HTML, CSS, and JavaScript, I create applications that are both beautiful and powerful.
-            </p>
-            <p>
-              My expertise extends to building secure and scalable backends using Django and Flask, as well as crafting responsive and engaging interfaces with React.js and modern styling frameworks. I enjoy designing systems where the frontend and backend work seamlessly together, ensuring smooth data flow through MySQL databases and well-structured APIs.
-            </p>
-            <p>
-              I’m passionate about delivering high-quality applications that are user-friendly, efficient, and maintainable. I approach every project with a problem-solving mindset, always striving to optimize performance and follow best practices. Technology is constantly evolving, and I make it a priority to keep learning, experimenting, and improving my skill set.
-            </p>
-            <p>
-              Outside of coding, I enjoy exploring new tech trends, building personal projects, and finding creative solutions to everyday challenges. For me, software development is more than just a career — it’s a craft that allows me to bring ideas to life and make a real impact.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Education & Experience in two columns */}
-      {activeTab === "education" && (
-        <div className="edu-exp-section">
-          {/* Education Column */}
-          <div className="column">
-            <h2>My Education</h2>
-            <div className="timeline">
-              <div className="timeline-item">
-                <h3>B.TECH In CSE</h3>
-                <span className="org">Jawaharlal Nehru University Kakinada</span> | <span>2020 - 2024</span>
-                <p>
-                    I completed my B.Tech in Computer Science and Engineering from Mandava Institute of Engineering College, where I actively participated in academic projects and college activities. My time at the institution helped me grow both academically and personally, fostering qualities such as discipline, adaptability, and teamwork. This experience played a key role in shaping my professional journey and preparing me for future opportunities.
-
-                </p>
-                <strong>Percentage: 7.5 CGPA</strong>
-              </div>
-              <div className="timeline-item">
-                <h3>Intermediate In M.P.C</h3>
-                <span className="org">Sri Chaitanya Junior College</span> | <span>2018 - 2020</span>
-                <p>
-                 Sri Chaitanya Junior College. My time at the institution provided me with a strong academic foundation and instilled in me qualities such as discipline, time management, and perseverance, which have been valuable in shaping my personal and professional journey.
-                </p>
-                <strong>Percentage: 9.5</strong>
-              </div>
-              <div className="timeline-item">
-                <h3>SSC</h3>
-                <span className="org">APTWR School (Boys) Golladoddi</span>
-                <p>
-                  I completed my Secondary School Certificate (SSC) at APTWR School (Boys), Golladoddi, where I developed a strong academic foundation and actively took part in various school activities. My time at the school helped shape my character, instilling discipline, dedication, and teamwork, which continue to guide me in both my personal and professional life.</p>
-                <strong>Percentage: 9.2</strong>
-              </div>
-            </div>
-          </div>
-
-          {/* Experience Column */}
-          <div className="column">
-            <h2>My Experience</h2>
-            <div className="timeline">
-              <div className="timeline-item">
-                <h3>Python Developer</h3>
-                <span className="org">Government of Andhra Pradesh</span> | <span>Jan 2024 - Jun 2024</span>
-                <p>
-                  I worked as a Python Developer in a Government School in Andhra Pradesh, where I developed a Customer Relationship Management (CRM) System tailored to the school’s operations. Built using Python, Django, and MySQL, the system streamlined communication between staff, students, and parents, automated academic and administrative processes, and improved the management of student records, attendance, and feedback, resulting in enhanced efficiency and stronger stakeholder engagement.
-                </p>
-              </div>
-              <div className="timeline-item">
-                <h3>Full Stack Developer</h3>
-                <span className="org">Paritech Soft Solution</span> | <span>Aug 2024 - May 2025</span>
-                <p>
-                I worked at Paritech Soft Solution as a Full Stack Developer for 10 months, where I contributed to multiple projects across both frontend and backend development. I developed an E-Commerce Website using HTML, CSS, and JavaScript, a Netflix Clone using React.js, and a Hospital Management System using React.js, Python, and Django. My role involved building responsive user interfaces, integrating backend APIs, managing databases, and ensuring smooth functionality across platforms, delivering efficient and user-friendly applications for diverse business needs.
-</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-{/* Certificates */}
-      {activeTab === "certificates" && (
-        <div className="certificates">
-          <h2>Certificates</h2>
-          <div className="cert-grid">
-            {certificates.map((cert, index) => (
-              <div key={index} className="cert-card">
-                <h4>{cert.title}</h4>
-                {cert.image ? (
-                  <img
-                    src={cert.image}
-                    alt={cert.title}
-                    className="cert-img"
-                  />
-                ) : cert.url ? (
-                  <a href={cert.url} target="_blank" rel="noopener noreferrer">
-                    <p className="cert-link">View Certificate</p>
-                  </a>
-                ) : (
-                  <p>No certificate available</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-
     </div>
   );
-};
-
-export default About;
+}

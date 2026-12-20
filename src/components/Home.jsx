@@ -1,78 +1,60 @@
-import React, { useState, useEffect } from "react";
-import "./Home.css";
-import bgImage from "../Assets/34.jpg";   // background image
-import manImage from "../Assets/ChatGPT Image Jul 20, 2025, 09_47_57 PM.png"; // man image
+import React from 'react';
+import { HiOutlineArrowUpRight } from 'react-icons/hi2';
+import { PROFILE } from '../data/portfolioData';
+import './Home.css';
 
-const roles = [
-  "Full Stack Developer",
-  "Front End Developer",
-  "Backend Developer",
-  "Web Developer",
-  "Python Developer",
-];
-
-const Home = () => {
-  const [text, setText] = useState("");
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-
-    let typingSpeed = isDeleting ? 50 : 100;
-
-    const typingEffect = setTimeout(() => {
-      if (!isDeleting) {
-        setText(currentRole.substring(0, charIndex + 1));
-        setCharIndex((prev) => prev + 1);
-
-        if (charIndex === currentRole.length) {
-          setTimeout(() => setIsDeleting(true), 1000);
-        }
-      } else {
-        setText(currentRole.substring(0, charIndex - 1));
-        setCharIndex((prev) => prev - 1);
-
-        if (charIndex === 0) {
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % roles.length);
-        }
-      }
-    }, typingSpeed);
-
-    return () => clearTimeout(typingEffect);
-  }, [charIndex, isDeleting, roleIndex]);
-
+export default function Home() {
   return (
-    <div className="home" style={{ backgroundImage: `url(${bgImage})` }}>
-      <div className="home-content">
-        {/* Left side text */}
-        <div className="text-section">
-          <h2>
-             <span className="wave">👋</span> Hello, I am
-          </h2>
-          <h1>
-             <span className="name">Ragipindi Uday Kumar Reddy</span> a{" "}
-            <span className="typing">{text}</span>
-            <span className="cursor">|</span>
-          </h1>
-           <p className="short-description">
-            I’m a passionate developer with expertise in building dynamic,
-            responsive, and user-friendly web applications. With a strong
-            foundation in HTML, CSS, JavaScript, React, Python, and SQL, I love
-            turning ideas into functional and visually appealing digital
-            solutions.
-          </p>
+    <div className="ed-hero">
+      <div className="ed-hero-glow" aria-hidden="true" />
+
+      <div className="ed-hero-stage">
+        {/* Giant Background Watermark */}
+        <div className="ed-hero-watermark" aria-hidden="true">
+          UDAY REDDY
         </div>
 
-        {/* Right side man image */}
-        <div className="image-section">
-          <img src={manImage} alt="Man" />
+        {/* Centered Full-Body Standing Cutout */}
+        <div className="ed-hero-cutout-wrap">
+          <img
+            src={PROFILE.heroCutout}
+            alt={PROFILE.fullName}
+            className="ed-hero-cutout-img"
+          />
+        </div>
+
+        {/* Bottom Editorial Bar: Left Identity & Bio + Right CTAs */}
+        <div className="ed-hero-bottom">
+          <div className="ed-hero-identity">
+            <span className="ed-hero-name-eyebrow">{PROFILE.fullName}</span>
+            <h1 className="ed-hero-title">
+              Full Stack <em>Developer.</em>
+            </h1>
+            <p className="ed-hero-sub">
+              I&apos;m <strong>Ragipindi Uday Kumar Reddy</strong>, a Software Engineer at{' '}
+              <strong>{PROFILE.currentCompany}</strong> in {PROFILE.location}. I build reliable
+              Python backends (Django, Flask, REST APIs), optimized MySQL databases, and React.js
+              web applications — including OTP-verified checkout, online payments, and certified
+              5-stage Channex channel integrations.
+            </p>
+            <div className="ed-hero-pills">
+              <span className="mono-tag">Software Engineer · Atlas Tech Solutions</span>
+              <span className="mono-tag">Channex Stage 1–5 Certified</span>
+              <span className="mono-tag">B.Tech CSE · CGPA 7.92/10</span>
+            </div>
+          </div>
+
+          <div className="ed-hero-actions">
+            <a href="#projects" className="btn-dark-pill">
+              <span>Explore work</span>
+              <HiOutlineArrowUpRight aria-hidden="true" />
+            </a>
+            <a href="#contact" className="btn-light-pill">
+              <span>Let&apos;s talk</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   );
-};
-
-export default Home;
+}

@@ -1,32 +1,35 @@
-import React from "react";
-import "./Footer.css";
-
-import githubIcon from "../Assets/ChatGPT Image Jul 20, 2025, 03_46_50 PM.png";
-import instagramIcon from "../Assets/ChatGPT Image Jul 20, 2025, 04_12_57 PM.png";
-import linkedinIcon from "../Assets/ChatGPT Image Jul 20, 2025, 03_48_15 PM.png";
-import twitterIcon from "../Assets/ChatGPT Image Jul 20, 2025, 03_49_33 PM.png";
+import React from 'react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import { HiOutlineArrowUp, HiOutlineEnvelope } from 'react-icons/hi2';
+import { PROFILE } from '../data/portfolioData';
+import './Footer.css';
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="footer">
-      <div className="footer-left">
-        <span>© 2025 Uday Kumar Reddy</span>
-        <br />
-        <small>Building ideas into reality, one line of code at a time.</small>
-      </div>
-      <div className="footer-right">
-        <a href="https://github.com/udaykumarreddy" target="_blank" rel="noopener noreferrer">
-          <img src={githubIcon} alt="GitHub" className="icon-image" />
-        </a>
-        <a href="https://instagram.com/udaykumarreddy" target="_blank" rel="noopener noreferrer">
-          <img src={instagramIcon} alt="Instagram" className="icon-image" />
-        </a>
-        <a href="https://linkedin.com/in/udaykumarreddy" target="_blank" rel="noopener noreferrer">
-          <img src={linkedinIcon} alt="LinkedIn" className="icon-image" />
-        </a>
-        <a href="https://twitter.com/udaykumarreddy" target="_blank" rel="noopener noreferrer">
-          <img src={twitterIcon} alt="Twitter" className="icon-image" />
-        </a>
+    <footer className="ed-footer">
+      <div className="ed-footer-inner">
+        <div className="ed-footer-left">
+          <strong>{PROFILE.fullName}</strong>
+          <span>© {year} · {PROFILE.location}</span>
+        </div>
+
+        <div className="ed-footer-right">
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="ed-footer-icon">
+            <FaGithub />
+          </a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="ed-footer-icon">
+            <FaLinkedinIn />
+          </a>
+          <a href={`mailto:${PROFILE.email}`} aria-label="Email" className="ed-footer-icon">
+            <HiOutlineEnvelope />
+          </a>
+          <a href="#home" className="ed-top-btn">
+            <span>Top</span>
+            <HiOutlineArrowUp aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
   );

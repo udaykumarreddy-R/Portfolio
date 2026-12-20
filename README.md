@@ -1,18 +1,26 @@
-# React + Vite
+# Ragipindi Uday Kumar Reddy — 3D Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, production-grade 3D developer portfolio built with **React 19**, **Three.js**, **React Three Fiber**, **Drei**, **GSAP**, and **Vite** — showcasing production software engineering work, full-stack case studies, interactive architecture pipelines, and verified credentials.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Persistent 3D Digital Observatory (`ExperienceCanvas`)**: Scroll-choreographed camera waypoints, pointer-reactive gyroscopic titanium & signal rings, animated spline data conduits, and interactive telemetry pulses running at 60 FPS without scroll-triggered React re-renders.
+- **Interactive 3D Skills Constellation (`SkillsOrbitalScene`)**: Orbitable 3D polyhedral skill nodes with crisp HiDPI WebGL `CanvasTexture` sprites across 6 verified technical domains.
+- **Engineering Case Studies (`Projects`)**: Deep production spotlight on **Atlas Homestays** (interactive 5-node REST API, OTP/payment & Channex ARI sync pipeline) plus 3D perspective-tilt showcases and full case-study modals.
+- **Verified Credentials Vault (`Credentials`)**: Interactive 5-stage **Channex Channel Manager Certification** tracker, high-resolution certificate lightbox (Harvard CS50P, freeCodeCamp, Infosys Springboard, Simplilearn), and B.Tech Computer Science education ledger.
+- **Accessibility & Performance**: Lazy-loaded WebGL chunks (`~32 kB` gzipped entry bundle), automatic `prefers-reduced-motion` detection, manual `3D: LIVE / ECO` header toggle, WebGL error boundary fallback, keyboard-accessible portals, and validated contact workflow.
 
-## React Compiler
+## Local Development
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+```bash
+npm install
+npm run dev
+```
 
-Note: This will impact Vite dev & build performances.
+## Production Build & Lint
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run lint
+npm run build
+npm run preview
+```

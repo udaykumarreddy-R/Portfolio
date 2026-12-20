@@ -1,63 +1,93 @@
-import React, { useState, useEffect } from "react";
-import { FaBars, FaTimes, FaMoon, FaSun } from "react-icons/fa";
-import { HiOutlineDocumentArrowDown } from "react-icons/hi2"; // New download icon
-import logo from "../Assets/ChatGPT Image Aug 12, 2025, 07_08_24 AM.png"; // your R logo
-import "../components/Header.css";
-import resumePDF from "../Assets/uday_fullstackdeveloper.pdf (2).pdf";
+import React, { useEffect, useState } from 'react';
+import {
+  HiOutlineArrowDownTray,
+  HiOutlineBars3,
+  HiOutlineXMark,
+} from 'react-icons/hi2';
+import { PROFILE } from '../data/portfolioData';
+import './Header.css';
 
-export default function Header() {
+const NAV_ITEMS = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Work' },
+  { id: 'credentials', label: 'Achievements' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export default function Header({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
-
-  const toggleMenu = () => setMenuOpen(!menuOpen);
-  const closeMenu = () => setMenuOpen(false);
-
-  const toggleTheme = () => {
-    setDarkMode(!darkMode);
-    document.documentElement.classList.toggle("dark", !darkMode);
-  };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header className={`header ${scrolled ? "scrolled" : ""}`}>
-      {/* Left: Logo */}
-      <div className="logo">
-        <img src={logo} alt="Logo" />
-      </div>
-
-      {/* Middle: Nav items */}
-      <nav className={`nav ${menuOpen ? "show" : ""}`}>
-        <a href="#home" onClick={closeMenu}>Home</a>
-        <a href="#about" onClick={closeMenu}>About</a>
-        <a href="#projects" onClick={closeMenu}>Projects</a>
-        <a href="#skills" onClick={closeMenu}>Skills</a>
-        <a href="#review" onClick={closeMenu}>Review</a>
-        <a href="#contact" onClick={closeMenu}>Contact</a>
-      </nav>
-
-      {/* Right: Actions */}
-      <div className="actions">
-        {/* Theme toggle */}
-        <button className="theme-toggle" onClick={toggleTheme}>
-          {darkMode ? <FaSun /> : <FaMoon />}
-        </button>
- <a href={resumePDF} download="Uday_FullStack_Developer.pdf" className="resume-btn">
-          <HiOutlineDocumentArrowDown /> Resume
+    <header className={`ed-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="ed-header-inner">
+        <a
+          href="#home"
+          className="ed-brand"
+          aria-label={`${PROFILE.fullName} — Back to top`}
+          onClick={closeMenu}
+        >
+          <span className="ed-monogram" aria-hidden="true">UR</span>
+          <span className="ed-brand-name">{PROFILE.shortName}</span>
         </a>
-        {/* Resume button */}
-       
 
-        {/* Mobile menu toggle */}
-        <div className="hamburger" onClick={toggleMenu}>
-          {menuOpen ? <FaTimes size={28} /> : <FaBars size={28} />}
+        <div className="ed-right-cluster">
+          <nav className={`ed-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary Navigation">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={closeMenu}
+                  className={`ed-nav-link ${isActive ? 'is-active' : ''}`}
+                  aria-current={isActive ? 'location' : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <a
+            href={PROFILE.resumeUrl}
+            download={PROFILE.resumeDownloadName}
+            className="ed-resume-circle"
+            title="Download Resume PDF"
+            aria-label="Download Resume PDF"
+          >
+            <HiOutlineArrowDownTray aria-hidden="true" />
+          </a>
+
+          <button
+            type="button"
+            className="ed-burger"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {menuOpen ? <HiOutlineXMark size={22} /> : <HiOutlineBars3 size={22} />}
+          </button>
         </div>
       </div>
     </header>

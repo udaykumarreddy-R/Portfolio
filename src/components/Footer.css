@@ -1,72 +1,73 @@
-.footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 36px;
-  background-color: #111;
-  color: #eee;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 25px;
-  flex-wrap: wrap; /* allows wrapping for small screens */
+.ed-footer {
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
 }
 
-.footer-left {
-  max-width: 80%;
-}
-
-.footer-right {
+.ed-footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 28px clamp(20px, 4vw, 40px);
   display: flex;
-  gap: 16px;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.icon-image {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-  background-color: #111;
-  cursor: pointer;
-  justify-content: space-evenly;
-  transition: transform 0.3s ease;
+.ed-footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.icon-image:hover {
-  transform: scale(1.1);
+.ed-footer-left strong {
+  font-size: 0.96rem;
+  color: var(--ink-primary);
 }
 
-/* Medium screens (992px and below) */
-@media (max-width: 992px) {
-  .footer {
-    font-size: 20px;
-    padding: 16px 24px;
-  }
-
-  .icon-image {
-    width: 40px;
-    height: 40px;
-  }
+.ed-footer-left span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
 }
 
-/* Small screens (600px and below) */
-@media (max-width: 600px) {
-  .footer {
-    flex-direction: column;
-    text-align: center;
-    font-size: 18px;
-    gap: 12px;
-  }
+.ed-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-  .footer-left {
-    max-width: 100%;
-  }
+.ed-footer-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background: #ffffff;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
 
-  .footer-right {
-    justify-content: center;
-    gap: 12px;
-  }
+.ed-footer-icon:hover {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
 
-  .icon-image {
-    width: 35px;
-    height: 35px;
-  }
+.ed-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ed-top-btn:hover {
+  border-color: var(--ink-primary);
 }

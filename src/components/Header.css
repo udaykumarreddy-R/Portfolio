@@ -1,217 +1,157 @@
-.header {
+.ed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.ed-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: var(--border-hairline);
+}
+
+.ed-header-inner {
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-   background: rgb(21, 21, 21);
-  position: fixed;
-  top: 0;
-  width: 100%;
-  transition: all 0.4s ease;
-  z-index: 999;
+  gap: 16px;
 }
 
-/* When scrolled - floating center style */
-.header.scrolled {
+.ed-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ed-monogram {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  background: rgba(83, 76, 76, 0.8);
-  backdrop-filter: blur(10px);
-  border-radius: 50px;
-  padding: 8px 20px;
-  width: fit-content;
-  left: 50%;
-  transform:  translateX(-50%);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
-/* Logo */
-.logo img {
-  height: 40px;
-  transition: height 0.3s ease;
+.ed-brand-name {
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
 }
 
-/* Nav */
-.nav {
-  display: flex;
-  gap: 25px; /* Slightly reduced gap */
-}
-.nav a {
-  position: relative;
-  text-decoration: none;
-  color: white;
-  font-size: 16px;
-  padding: 5px 10px;
-  transition: color 0.3s ease;
-  z-index: 1;
-}
-.nav a::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  height: 30px;
-  background: radial-gradient(circle at center, rgba(0,255,255,0.4) 0%, rgba(0,255,255,0.1) 60%, transparent 100%);
-  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: -1;
-}
-.nav a:hover::before,
-.nav a.active::before {
-  opacity: 1;
-}
-.nav a:hover,
-.nav a.active {
-  color: rgba(216, 51, 216, 0.5);
-}
-
-/* Actions on the right */
-.actions {
+.ed-right-cluster {
   display: flex;
   align-items: center;
-  gap: 6px; /* Reduced gap between right-end items */
+  gap: 18px;
 }
 
-/* Theme toggle button */
-.theme-toggle {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-/* Resume desktop */
-.resume-btn {
+.ed-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgb(117, 206, 136);
-  padding: 5px 10px;
-  border-radius: 20px;
-  text-decoration: none;
-  color: white;
+  gap: 6px;
+}
+
+.ed-nav-link {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
   font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
-/* Mobile */
-.hamburger {
+.ed-nav-link:hover {
+  color: var(--ink-primary);
+  background: rgba(17, 17, 17, 0.04);
+}
+
+.ed-nav-link.is-active {
+  color: var(--ink-primary);
+  background: rgba(17, 17, 17, 0.07);
+  font-weight: 600;
+}
+
+.ed-resume-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ed-resume-circle:hover {
+  background: #27272a;
+  transform: translateY(-1px);
+}
+
+.ed-burger {
   display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-primary);
 }
 
-.hamburger svg {
-  color: white; /* Always white icons */
-}
+@media (max-width: 860px) {
+  .ed-burger {
+    display: inline-flex;
+  }
 
-.resume-mobile {
-  display: none;
-}
-
-@media (max-width: 992px) {
-  .nav {
+  .ed-nav {
     position: fixed;
-    right: -100%;
-    top: 100px ;
-    height: 200px;
-    width: 200px;
-    background: #111;
+    top: calc(var(--header-height) + 8px);
+    left: 16px;
+    right: 16px;
+    z-index: 200;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    transition: right 0.3s ease;
+    align-items: stretch;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-hairline);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
-  .nav.show {
-    right: 0;
-  }
-  .header.scrolled {
-    display: none;
-  }
-.theme-toggle{
-    padding-right: 300px;
-    padding-left: 200px;
-}
-  /* Add resume button inside mobile nav */
-  .nav .resume-mobile {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: teal;
-    padding: 8px 14px;
-    border-radius: 20px;
-    color: white;
-    font-weight: 500;
+  .ed-nav.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
-  /* Actions layout for mobile */
-  .actions {
-    display: flex;
-    align-items: center;
-    gap: 1px;
-  }
-
-  /* Hide desktop resume */
-  .resume-btn {
-    display: none;
-  }
-
-  /* Show hamburger */
-  .hamburger {
-    display: block;
-  }
-}
-@media (max-width: 600px) {
-  .nav {
-   
-    right: -100%;
-    top: 30px;
-    width: 100%;
-    height: 60vh;
-    background: #111;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    transition: right 0.3s ease;
-  }
-
-  .nav.show {
-    right: 0;
-  }
-
-  .header.scrolled {
-    display: none;
-  }
-
-  .theme-toggle {
-    padding: 0 60px;
-    width: 100%;
-    text-align: center;
-  }
-
-  .nav .resume-mobile {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: teal;
-    padding: 8px 14px;
-    border-radius: 20px;
-    color: white;
-    font-weight: 500;
-  }
-
-  .actions {
-    display: flex;
-    gap: 10px;
-  }
-
-  .resume-btn {
-    display: none;
-  }
-
-  .hamburger {
-    display: block;
+  .ed-nav-link {
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.94rem;
   }
 }
